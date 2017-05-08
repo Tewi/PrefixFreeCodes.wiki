@@ -1,7 +1,8 @@
 ## How to use
 ### Import
 
-`from DaryHuffman import huffman`
-
+```python
+from DaryHuffman import huffman
+```
 
 
