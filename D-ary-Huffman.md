@@ -1,9 +1,9 @@
-# How to use
+## How to use
 
 ***
-## Import
+### Import
 
-from DaryHuffman import huffman
+`from DaryHuffman import huffman`
 
 
 
