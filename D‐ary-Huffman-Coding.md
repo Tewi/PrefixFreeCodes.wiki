@@ -14,23 +14,23 @@ forming an optimal prefix free code for those frequencies.
 
 # Algorithm
 
-Fo
-
 There are mainly two major parts in Huffman Coding
 1) Build a Huffman Tree from input characters.
 2) Traverse the Huffman Tree and assign codes to characters.
 
 ## Building the Huffman Tree
 
+For an input of _N_ weights
+
 1. Create a leaf node for each symbol and add it to a priority queue.
 
-2. Extract _n0 = (N-2)%(D-1)+2_ nodes with the minimum frequency from the queue and create a new internal node with these nodes as children and with probability equal to the sum of the nodes probabilities. Add the new internal node to the queue.
+2. Extract _n0 = (N-2)%(D-1)+2_ nodes with the minimum weight from the queue and create a new internal node with these nodes as children and with weight equal to the sum of the _n0_ nodes weights. Add the new internal node to the queue.
 
 
 
 3. While there is more than one node in the queue:
-    1. Remove the _D_ nodes of highest priority (lowest probability) from the queue
-    2. Create a new internal node with these  nodes as children and with probability equal to the sum of the two nodes probabilities.
+    1. Remove _D_ nodes with the lowest weights from the queue.
+    2. Create a new internal node with these  nodes as children and with weight equal to the sum of the _D_ nodes probabilities.
     3. Add the new internal node to the queue.
  
 
