@@ -1,6 +1,6 @@
 In 1952 by David A. Huffman published a paper which described a method for constructing an optimal prefix code. The paper suggests a heap-based algorithm performing `O(nlogn)` computations.
 
-Most implementations of the Huffman coding have a fixed output alphabet of size 2. While this is reasonable since computers works with bits which only have two states, there are cases where more than two coding symbols are preferable. 
+Most implementations of the Huffman coding have a fixed output alphabet of size 2. While this is reasonable since computers works with bits which only have two states, there are cases where more than two coding symbols are preferable. Here it is analysed the general case, for an output alphabet of an arbitrary size _D_ .
 
 # Algorithm
 
