@@ -39,14 +39,17 @@ of _D_ from each other. Group the nodes batches of size _D_ as in the Docking ph
 
 **Initialization:** 
 
-The initialization of the Partial Sum deferred data is `O(NlogN)`. The construction of the firs internal node consists of a constant number of data operations: a `select`of the first `n0` weights and `partialSum` of those.
+The initialization of the Partial Sum deferred data is `O(N)` and the construction of the first internal node consists of a constant number of data operations: a `select` on the first `n0` weights and `partialSum` of those.
 
 
 **Grouping:** 
 
+A `rank` is performed to identify the unpaired weights smaller than the smallest internal node, and up to one `partialSum` operations can be needed to compute that internal node if it's a mixed node of internal and externals. 
 
+**Docking:**
 
-Find the weights smaller than the smallest internal node: this corresponds to a run of consecutive _E_ in the _EI_ signature of the instance. Group the consecutive positions of those weights by groups of size _D_ into internal nodes (if there was an unfinished internal node from the steps before, start filling that node with first externals). If the last group has less than _D_ weights, then the created internal node must be finished later with the next smallest weights, that can be either external o internal nodes (the first following one must be the smallest internal), and this corresponds to a mixed node.
+The total amount of internal nodes are `(N-1)/(D-1)`, so the total amount of times we pick a internal node to group is that. The smallest external node's weight must be know, so one `select` operation is done to do so.
+
 3. **Docking:** If there was an unfinished internal node, insert the fist smallest nodes until it's filled or there are no more left. Group the remaining internal nodes by groups of size D until the weight of at least one such internal node becomes equal or larger than the smallest remaining weight: this corresponds to a run of consecutive _I_ in the _EI_ signature of the instance.
 
 4. **Mixing:** Rank the smallest unpaired weight among the weights of the available internal nodes by a doubling search starting from the beginning of the list of internal nodes: this corresponds to an occurrence of _IE_ in the _EI_ signature of the instance. Select the first _r_ of internal nodes. If there was an unfinished internal node, insert the first smallest of these _r_ nodes in the unfinished internals until it's filled or there are no more left. Start creating internal nodes with the remaining of the _r_ nodes by grouping them of `D` nodes. If a node was left unfinished then it must be padded with the next smallest weights, that can be either external o internal nodes (the first one must be the smallest external if there is any). If there are any external nodes left then continue from step 2.
