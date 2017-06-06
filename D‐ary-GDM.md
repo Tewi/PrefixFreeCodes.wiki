@@ -1,6 +1,6 @@
 In the paper "Optimal Prefix Free Code with Partial Sorting" published in 2016, Jérémy Barbay describes an algorithm computing an optimal prefix free code for `N` unsorted positive weights in less time than required to sort them on many large classes of instances, identified by a new measure difficulty for this problem, the alternation _alfa_. Using a deferred data structure the complexity of the algorithm has a complexity of `O(N(1 + log(alfa)))` which has an upper bound `O(NlogN)`.
 
-Here it is analysed the general case of the GDM algorithm, for an output alphabet of an arbitrary size D.
+Here it is analysed the general case of the GDM algorithm (Group, Dock, Mix), for an output alphabet of an arbitrary size D.
 
 
 ### Alternation _alfa_
