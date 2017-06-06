@@ -12,6 +12,33 @@ output alphabet.
 It returns an array of the same size containing the associated code lengths
 forming an optimal prefix free code for those frequencies.
 
+# Algorithm
+
+Fo
+
+There are mainly two major parts in Huffman Coding
+1) Build a Huffman Tree from input characters.
+2) Traverse the Huffman Tree and assign codes to characters.
+
+## Building the Huffman Tree
+
+1. Create a leaf node for each symbol and add it to a priority queue.
+
+2. Extract _n0 = (N-2)%(D-1)+2_ nodes with the minimum frequency from the queue and create a new internal node with these nodes as children and with probability equal to the sum of the nodes probabilities. Add the new internal node to the queue.
+
+
+
+3. While there is more than one node in the queue:
+    1. Remove the _D_ nodes of highest priority (lowest probability) from the queue
+    2. Create a new internal node with these  nodes as children and with probability equal to the sum of the two nodes probabilities.
+    3. Add the new internal node to the queue.
+ 
+
+3. The remaining node is the root node and the tree is complete.
+
+
+# Analysis
+
 
 Runs in time within O(n lg n) in the worst case over instances of sizes n.
 asdasd-asdasd
@@ -25,24 +52,9 @@ Weights:
  1| 2 | 3 | 4 | 5 | 5 | 6 | 7
 --- | --- | --- | --- | --- | --- | --- | --- 
 
+![](https://github.com/Tewi/PrefixFreeCodes/blob/master/Esteban/Img/HuffmanExample.png)t
 
-7
-6
-5
-5
-4
-3 
- \
-2 |
-1 |
- /
-
-
-
-## How to use
-### Import
-
-
+![](https://github.com/Tewi/PrefixFreeCodes/blob/master/Esteban/Img/CodeTree.png)
 ```python
 from DaryHuffman import huffman
 ```
