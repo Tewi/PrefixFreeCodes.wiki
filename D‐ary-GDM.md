@@ -59,8 +59,8 @@ For the _i_ internals nodes in this phase we do a doubling search to determine w
 In the worst case we must group all the internal nodes, which are `(N-1)/(D-1)`.
 
 
-The GDM phase of the algorithm is repeated _alfa_ times and each phase makes a constant amount of calls to the Partial Sum data structure, so the total cost of the phases is `O(N(1 + log(alfa)) + alfa(1 + log(alfa))`. _alfa_ is also bounded by the amount of internal nodes de D-ary tree has, so in the worst case the algorithm  has performance 
-'O(N(1 + log( (N-1)/(D-1)) )
+The GDM phase of the algorithm is repeated _alfa_ times and each phase makes a constant amount of calls to the Partial Sum data structure, so the total cost of the phases is `O(N(1 + log(alfa)) + alfa(1 + log(N))`. _alfa_ is also bounded by the amount of internal nodes de D-ary tree has, so in the worst case the algorithm  has performance 
+`O(N(1 + log((N-1)/(D-1)) + ((N-1)/(D-1))*(1 + log(N)) = O(N(1 + logN))`.
 
 
 ## Example
