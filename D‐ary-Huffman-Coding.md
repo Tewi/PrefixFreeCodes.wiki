@@ -17,6 +17,28 @@ Runs in time within O(n lg n) in the worst case over instances of sizes n.
 asdasd-asdasd
 
 
+## Example
+
+
+Weights:
+
+ 1| 2 | 3 | 4 | 5 | 5 | 6 | 7
+--- | --- | --- | --- | --- | --- | --- | --- 
+
+
+7
+6
+5
+5
+4
+3 
+ \
+2 |
+1 |
+ /
+
+
+
 ## How to use
 ### Import
 
